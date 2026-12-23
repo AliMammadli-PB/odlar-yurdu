@@ -1,0 +1,1 @@
+{"name":"odlar-test","private":true,"type":"module","dependencies":{"ws":"8.18.3","@noble/secp256k1":"3.2.0"}}

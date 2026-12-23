@@ -1,0 +1,11 @@
+// əsl düymələr + əl ilə irəli çəkilən vaxt; musiqi də exe serverindən yoxlanır
+const {chromium}=require('playwright'),cp=require('child_process');(async()=>{const srv=cp.spawn('./exe/dist/odlar-server',['-server','-dir','exe/oyun','-port','28556'],{stdio:'ignore'});process.on('exit',()=>srv.kill());await new Promise(r=>setTimeout(r,600));
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('PE',e.stack.slice(0,500)));p.on('console',m=>{if(m.type()=='error')console.log(m.text().slice(0,300))});
+ await p.goto('http://127.0.0.1:28556/index.html?q=0&hold=1');await p.waitForFunction('window.__ready',null,{timeout:70000});
+ const adv=(n,sh)=>p.evaluate(async([n,sh])=>{const g=window.__g;for(let i=0;i<n;i++){g.step(1/30);if(i%30==0)await new Promise(r=>setTimeout(r,1))}if(sh)for(let i=0;i<3;i++){g.step(.02);g.render(.02)}return JSON.stringify({m:g.G.mode,v:+g.P.v.toFixed(1),y:+g.P.p.y.toFixed(0),fire:+g.P.fire.toFixed(2),st:g.YX.st.size,bu:g.YX.bu.size,ma:g.G.ma||0,sv:document.getElementById('sv').textContent,stt:document.getElementById('stt').textContent.trim().slice(0,80)})},[n,sh]);
+ const sh=async(n,k,s)=>{console.log(n,await adv(k,1));if(s)await p.screenshot({path:`/tmp/odlar/shot/${s}.png`})};
+ await p.click('#go');await p.keyboard.down('Space');await adv(40);await p.keyboard.up('Space');await p.keyboard.down('w');await sh('qalxış',90,'p1');
+ console.log('musiqi',await p.evaluate(()=>{const a=window.__g.SN.au;return a?JSON.stringify({src:a.src.split('/').slice(-2),paused:a.paused,t:a.currentTime,d:a.duration,v:a.volume}):'yox'}));
+ await p.evaluate(()=>{const g=window.__g,P=g.P;P.p.set(-1300,60,-330);P.yaw=2.2;P.v=14;g.M.yaw=2.2;g.CC.cut=1});
+ await p.mouse.move(640,360);await p.mouse.down();await sh('alov',110,'p3');await p.mouse.up();await p.keyboard.press('e');await sh('top',45,'p4');
+ await p.mouse.down({button:'right'});await sh('RMB 5 s',150,'p2');await p.mouse.up({button:'right'});await b.close()})().catch(e=>{console.log('XƏTA',e.message.slice(0,400));process.exit(1)});

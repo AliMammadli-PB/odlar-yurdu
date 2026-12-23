@@ -1,0 +1,15 @@
+{
+  "name": "odlar-net-lib",
+  "private": true,
+  "type": "module",
+  "description": "NETLIB: Trystero (Nostr + LAN relay) packed as one IIFE for the game",
+  "scripts": {
+    "build": "esbuild src/index.mjs --bundle --minify --format=iife --global-name=NETLIB --target=chrome120 --charset=ascii --legal-comments=none --outfile=net-lib.js \"--banner:js=/* Trystero 0.27.0 (MIT, Dan Motzenbecker) + @noble/secp256k1 (MIT, Paul Miller) */\""
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "trystero": "0.27.0",
+    "@trystero-p2p/core": "0.27.0",
+    "@trystero-p2p/nostr": "0.27.0"
+  }
+}

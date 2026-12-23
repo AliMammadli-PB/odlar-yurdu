@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>net test</title><body><script src="/net-lib.js"></script><script>
+(()=>{'use strict';
+/*NET*/
+window.N=NET;window.log=[];window.states=[];window.events=[];window.recv=[];
+NET.onState=(s,t)=>{states.push([s,t,Math.round(performance.now())])};
+NET.onEvent=e=>events.push(e);
+NET.onPeerState=(f,age)=>{recv.push([f[0],f[1],age]);if(recv.length>5000)recv.splice(0,2500)};
+})();
+</script>

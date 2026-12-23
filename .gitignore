@@ -1,0 +1,12 @@
+/raw/
+/ejderha/exe/oyun/
+/ejderha/exe/dist/
+/ejderha/exe/*.syso
+node_modules/
+__pycache__/
+*.pyc
+*.wav
+/ejderha/blender/venv/
+/ejderha/blender/**/*.png
+/ejderha/blender/**/*.npz
+/ejderha/blender/**/*.exr
