@@ -8,7 +8,7 @@ Real Bakının üstündə əjdaha uçuşu. Windows üçün pulsuz oyun, bütün 
 
 ## Yüklə və oyna
 
-1. [Son versiyanı yüklə: OdlarYurdu.exe](../../releases/latest/download/OdlarYurdu.exe)
+1. [Son versiyanı yüklə: OdlarYurdu.exe](https://github.com/AliMammadli-PB/odlar-yurdu/raw/main/yukle/OdlarYurdu.exe)
 2. Faylı aç. Quraşdırma yoxdur, bütün oyun bir faylın içindədir.
 3. Windows "Windows protected your PC" yazsa: **More info**, sonra **Run anyway**. Səbəb faylın rəqəmsal imzasının olmamasıdır.
 
@@ -39,15 +39,16 @@ Python 3 və [Go](https://go.dev/dl/) 1.27 lazımdır. Linux və ya WSL-də:
 ```bash
 cd ejderha
 python3 build_exe.py          # src/ və build/ → exe/oyun/
-bash exe/build.sh 2.2.0       # → exe/dist/OdlarYurdu.exe
+bash exe/build.sh 2.2.1       # → exe/dist/OdlarYurdu.exe
 ```
 
-Öz yeniləmə ünvanını qoymaq üçün: `YENILE_URL="https://.../versiya.json" bash exe/build.sh 2.2.0`.
+Öz yeniləmə ünvanını qoymaq üçün: `YENILE_URL="https://.../versiya.json" bash exe/build.sh 2.2.1`. `python3 exe/burax.py 2.2.1 "nə dəyişdi"` hazır faylı `yukle` qovluğuna qoyur.
 
 ## Qovluqlar
 
 | Qovluq | Nədir |
 |---|---|
+| `yukle` | hazır `OdlarYurdu.exe` və yeniləmə məlumatı |
 | `ejderha/src` | oyunun kodu (JavaScript, three.js, WebGL2) |
 | `ejderha/build` | hazır məlumat: şəhər, modellər, fasadlar, mahnılar |
 | `ejderha/exe` | Windows pəncərəsi, yerli server, yeniləmə, LAN (Go) |
